@@ -29,7 +29,7 @@ All public health microdata were obtained from Brazil's Ministry of Health porta
 
 ### Integration and Cleaning Pipeline
 
-1. **Deterministic Record Linkage**: Inner join of SIH-SUS and SINASC on facility CNES (`ID_ESTABELECIMENTO`) and maternal date of birth (`DT_NASC_MAE`), subject to the temporal integrity constraint $\text{DT\_INTERNACAO} \le \text{DT\_NASC\_BEBE} \le \text{DT\_SAIDA\_SIH}$, producing `99,944` linked records (`66` columns).
+1. **Deterministic Record Linkage**: Inner join of SIH-SUS and SINASC on facility CNES (`ID_ESTABELECIMENTO`) and maternal date of birth (`DT_NASC_MAE`), subject to the temporal integrity constraint `DT_INTERNACAO <= DT_NASC_BEBE <= DT_SAIDA_SIH`, producing `99,944` linked records (`66` columns).
 2. **Data Hygiene**: Removal of 4 empty or constant fields (`NUM_PROC`, `INFEHOSP`, `COMPLEX`, `DIAG_SECUN`), recoding of DataSUS undefined placeholders (`99`) to `NaN`, and plausibility bounds on maternal age (`10–59`), paternal age (`13–80`), and birth weight (`400–6,000 g`).
 3. **Domain Integrity Checks**: Invalidation of impossible obstetric histories (`QTDPARTNOR + QTDPARTCES > QTDGESTANT`), cross-validation of delivery mode (`PARTO`) against procedure codes (`PROC_REA`) (`98,105` consistent records), and deletion of missing values in core clinical columns (`IDADEMAE`, `PESO`, `QTDGESTANT`, `SEMAGESTAC`, `QTDPARTCES`).
 
